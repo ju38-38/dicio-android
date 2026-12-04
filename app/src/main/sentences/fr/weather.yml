@@ -1,7 +1,8 @@
 current:
-  - (quelle est)? la? météo ((à|en .where.)|dehors)?
-  - quel? temps fait il ((à|en .where.)|dehors)?
-  - fait il froid|frais|tiède|chaud|humide dehors?
+  - ((quelle est)|(c est quoi)|(donne moi)|(dis moi)|quelle)? la? météo ((d? aujourd hui)|maintenant|actuellement|(en ce moment)|(ce matin)|(cet après midi)|(ce soir))? ((à|en|sur|pour|de .where.)|dehors)?
+  - (quel temps fait il)|(quel temps il fait)|(il fait quel temps) ((aujourd hui)|maintenant|actuellement|(en ce moment)|(ce matin)|(cet après midi)|(ce soir))? ((à|en|sur .where.)|dehors)?
+  - (est ce qu)? il fait froid|frais|tiède|chaud|humide|beau|bon ((aujourd hui)|maintenant|(en ce moment))? ((à|en .where.)|dehors)?
+  - fait il froid|frais|tiède|chaud|humide|beau dehors?
+  - (est ce qu)? il pleut|neige ((aujourd hui)|maintenant|(en ce moment))? ((à|en .where.)|dehors)?
   - (est ce que)? le? temps est il? pluvieux|mauvais ((à .where.)|dehors)?
-  - temps .where.
   - quel est le? temps dehors?

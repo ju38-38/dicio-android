@@ -44,8 +44,23 @@ android {
         }
     }
 
+    signingConfigs {
+        // fixed key, so that every build made by GitHub can be installed over the previous one
+        // the key file is never stored in the repository: GitHub Actions recreates it from a
+        // repository secret before building (see .github/workflows/julien.yml)
+        create("julien") {
+            storeFile = rootProject.file("keystore/julien.p12")
+            storePassword = System.getenv("JULIEN_KEYSTORE_PASSWORD") ?: ""
+            keyAlias = "julien"
+            keyPassword = System.getenv("JULIEN_KEYSTORE_PASSWORD") ?: ""
+        }
+    }
+
     buildTypes {
         debug {
+            if (rootProject.file("keystore/julien.p12").exists()) {
+                signingConfig = signingConfigs.getByName("julien")
+            }
             var normalizedGitBranch = gitBranch().replaceFirst("^[^A-Za-z]+", "").replace(Regex("[^0-9A-Za-z]+"), "")
             applicationIdSuffix = ".$normalizedGitBranch"
             versionNameSuffix = "-$normalizedGitBranch"

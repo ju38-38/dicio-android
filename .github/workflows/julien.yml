@@ -1,0 +1,60 @@
+name: Version Julien
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - julien
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: 21
+          distribution: "temurin"
+          cache: 'gradle'
+
+      - name: Restore signing key from repository secret
+        env:
+          JULIEN_KEYSTORE_BASE64: ${{ secrets.JULIEN_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$JULIEN_KEYSTORE_BASE64" ]; then
+            echo "::error::Le secret JULIEN_KEYSTORE_BASE64 est absent"
+            exit 1
+          fi
+          mkdir -p keystore
+          echo "$JULIEN_KEYSTORE_BASE64" | base64 -d > keystore/julien.p12
+
+      - name: Build debug APK
+        env:
+          JULIEN_KEYSTORE_PASSWORD: ${{ secrets.JULIEN_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir out
+          cp app/build/outputs/apk/debug/*.apk out/dicio-julien.apk
+
+      - name: Upload APK as artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: dicio-julien
+          path: out/dicio-julien.apk
+
+      - name: Publish APK in a release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: julien-apk
+          name: Dicio Julien
+          body: "Version compilée automatiquement (commit ${{ github.sha }})."
+          files: out/dicio-julien.apk
+          make_latest: true

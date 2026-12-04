@@ -15,7 +15,7 @@
 \nTempérature maximale : %2$.1f %4$s
 \nVitesse du vent : %3$.1f %5$s</string>
     <string name="skill_weather_description_temperature">%1$s · %2$.1f %3$s</string>
-    <string name="skill_weather_in_city_there_is_description">Il fait entre %2$s et %3$s degrés à %1$s en ce moment</string>
+    <string name="skill_weather_in_city_there_is_description">À %1$s, %2$s. Il fait %3$s degrés en ce moment</string>
     <string name="skill_weather_could_not_find_city">La ville de %1$s n’a pas pu être trouvée</string>
     <string name="skill_search_here_is_what_i_found">Voici ce que j’ai trouvé</string>
     <string name="skill_fallback_name_text">Message textuel</string>

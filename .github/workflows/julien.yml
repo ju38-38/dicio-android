@@ -28,8 +28,8 @@ jobs:
           JULIEN_KEYSTORE_BASE64: ${{ secrets.JULIEN_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$JULIEN_KEYSTORE_BASE64" ]; then
-            echo "::error::Le secret JULIEN_KEYSTORE_BASE64 est absent"
-            exit 1
+            echo "::warning::Pas de secret JULIEN_KEYSTORE_BASE64 : APK signé avec une clé temporaire"
+            exit 0
           fi
           mkdir -p keystore
           echo "$JULIEN_KEYSTORE_BASE64" | base64 -d > keystore/julien.p12

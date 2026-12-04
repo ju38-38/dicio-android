@@ -107,7 +107,9 @@ class OpenWakeWordDevice(
             audio[i] = audio16bitPcm[i].toFloat() / 32768.0f
         }
 
-        return model!!.processFrame(audio) > 0.8f
+        // version Julien : seuil abaissé de 0.8 à 0.5 (valeur par défaut d'openWakeWord) pour ne pas
+        // avoir à hausser la voix
+        return model!!.processFrame(audio) > 0.5f
     }
 
     override fun frameSize(): Int {

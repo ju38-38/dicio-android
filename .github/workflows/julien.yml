@@ -23,20 +23,33 @@ jobs:
           distribution: "temurin"
           cache: 'gradle'
 
-      - name: Restore signing key from repository secret
+      # The signing key never leaves GitHub: it is created here once, then kept in a draft
+      # release, which only people with write access to this repository can see.
+      - name: Get or create the signing key
         env:
-          JULIEN_KEYSTORE_BASE64: ${{ secrets.JULIEN_KEYSTORE_BASE64 }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$JULIEN_KEYSTORE_BASE64" ]; then
-            echo "::warning::Pas de secret JULIEN_KEYSTORE_BASE64 : APK signé avec une clé temporaire"
-            exit 0
-          fi
           mkdir -p keystore
-          echo "$JULIEN_KEYSTORE_BASE64" | base64 -d > keystore/julien.p12
+          if gh release download signing-key --dir keystore --pattern julien.p12 --pattern password.txt; then
+            echo "Signing key found"
+          else
+            echo "No signing key yet: creating one"
+            rm -f keystore/julien.p12 keystore/password.txt
+            openssl rand -hex 16 > keystore/password.txt
+            keytool -genkeypair -keystore keystore/julien.p12 -storetype PKCS12 \
+              -storepass "$(cat keystore/password.txt)" -keypass "$(cat keystore/password.txt)" \
+              -alias julien -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Dicio Julien"
+            gh release create signing-key --draft \
+              --title "Clé de signature (privée, ne pas publier)" \
+              --notes "Clé qui signe les versions de Dicio Julien. Ce brouillon doit rester un brouillon : ne pas le publier, ne pas le supprimer." \
+              keystore/julien.p12 keystore/password.txt
+          fi
+          PASSWORD="$(cat keystore/password.txt)"
+          echo "::add-mask::$PASSWORD"
+          echo "JULIEN_KEYSTORE_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          rm keystore/password.txt
 
       - name: Build debug APK
-        env:
-          JULIEN_KEYSTORE_PASSWORD: ${{ secrets.JULIEN_KEYSTORE_PASSWORD }}
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Rename APK

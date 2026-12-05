@@ -77,7 +77,7 @@ fun CurrentWeatherRow(data: WeatherOutput.Success) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = data.city.lowercaseCapitalized(Locale.getDefault()),
+                text = data.city,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.headlineMedium,
             )

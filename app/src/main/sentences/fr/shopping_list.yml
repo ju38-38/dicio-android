@@ -1,0 +1,15 @@
+add:
+  - ajoute<r?>|rajoute<r?>|mets|mettre|note<r?> .item. à|a|dans|sur la liste de|des courses
+  - ajoute<r?>|rajoute<r?>|mets|mettre|note<r?> .item. aux courses
+  - (sur|dans la liste de|des courses)|(liste de|des courses) ajoute<r?>|rajoute<r?>|mets|mettre|note<r?> .item.
+  - il? n? y a plus de|d .item.
+  - on n? a plus de|d .item.
+  - il faut acheter|racheter .item.
+
+read:
+  - qu est ce qu il y a sur|dans la liste de|des courses
+  - qu y a t il sur|dans la liste de|des courses
+  - lis|lire|(donne moi)|(dis moi)|(montre moi)|affiche<r?>|ouvre la liste de|des courses
+  - c est quoi la liste de|des courses
+  - quoi sur la liste de|des courses
+  - (la liste de|des courses)|(liste de|des courses)

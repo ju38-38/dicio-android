@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "org.stypox.dicio.skills.shopping_list";
+option java_multiple_files = true;
+
+message SkillSettingsShoppingList {
+  // CalDAV address of the collection home, e.g. https://192.168.1.196:5001/caldav/maison/
+  string url = 1;
+  string username = 2;
+  string password = 3;
+  // display name of the CalDAV task list to write to
+  string list_name = 4;
+  // SHA-256 fingerprint of the server certificate, to trust a self-signed certificate
+  string certificate_sha256 = 5;
+}

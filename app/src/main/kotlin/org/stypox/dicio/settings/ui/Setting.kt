@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
@@ -286,6 +288,8 @@ class StringSetting(
     private val icon: ImageVector? = null,
     private val description: String? = null,
     private val descriptionWhenEmpty: String? = null,
+    // version Julien : masque la valeur (mot de passe)
+    private val isPassword: Boolean = false,
 ) : SettingWithValue<String> {
     @Composable
     override fun Render(value: String, onValueChange: (String) -> Unit) {
@@ -297,6 +301,8 @@ class StringSetting(
             icon = icon,
             description = if (value.isEmpty()) {
                 descriptionWhenEmpty ?: description
+            } else if (isPassword) {
+                "••••••••"
             } else if (description == null) {
                 value
             } else {
@@ -351,6 +357,8 @@ class StringSetting(
                         value = value,
                         onValueChange = { value = it },
                         textStyle = MaterialTheme.typography.bodyMedium,
+                        visualTransformation = if (isPassword) PasswordVisualTransformation()
+                            else VisualTransformation.None,
                         modifier = Modifier.focusRequester(focusRequester),
                     )
                     LaunchedEffect(null) {

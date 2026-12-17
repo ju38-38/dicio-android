@@ -134,3 +134,12 @@ skills:
             type: string
           - id: target
             type: string
+
+  - id: shopping_list
+    specificity: high
+    sentences:
+      - id: add
+        captures:
+          - id: item
+            type: string
+      - id: read

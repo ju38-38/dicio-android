@@ -29,6 +29,7 @@ import org.stypox.dicio.skills.telephone.TelephoneInfo
 import org.stypox.dicio.skills.timer.TimerInfo
 import org.stypox.dicio.skills.translation.TranslationInfo
 import org.stypox.dicio.skills.weather.WeatherInfo
+import org.stypox.dicio.skills.shopping_list.ShoppingListInfo
 import org.stypox.dicio.skills.joke.JokeInfo
 import org.stypox.dicio.skills.flashlight.FlashlightInfo
 import javax.inject.Inject
@@ -43,6 +44,7 @@ class SkillHandler @Inject constructor(
     // TODO improve id handling (maybe just use an int that can point to an Android resource)
     val allSkillInfoList = listOf(
         WeatherInfo,
+        ShoppingListInfo,
         SearchInfo,
         LyricsInfo,
         OpenInfo,

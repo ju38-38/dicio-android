@@ -270,4 +270,24 @@
     <string name="about_privacy_description">Dicio se connecte à des services externes uniquement lorsqu\'une compétence est censée le faire, ou pour télécharger des modèles d\'apprentissage automatique pendant la configuration. Tous les traitements de la parole sont effectués localement sur l\'appareil, et la plupart des compétences peuvent être utilisées hors ligne.</string>
     <string name="about_description">Un assistant vocal multilingue, exécuté en local et libre</string>
     <string name="about_contributing_description">Dicio est développé par des volontaires du monde entier. Vous pouvez aider aussi en contribuant à améliorer le code, en traduisant et même en ajoutant de nouvelles compétences !</string>
+    <string name="skill_name_shopping_list">Liste de courses</string>
+    <string name="skill_sentence_example_shopping_list">Ajoute du lait à la liste de courses</string>
+    <string name="skill_shopping_list_added">C\'est noté sur la liste de courses : %1$s</string>
+    <string name="skill_shopping_list_already">Déjà sur la liste : %1$s</string>
+    <string name="skill_shopping_list_content">Sur la liste de courses : %1$s</string>
+    <string name="skill_shopping_list_empty">La liste de courses est vide</string>
+    <string name="skill_shopping_list_what">Qu\'est-ce que j\'ajoute à la liste de courses ?</string>
+    <string name="skill_shopping_list_not_configured">La liste de courses n\'est pas configurée : renseigne le mot de passe dans les paramètres de Dicio</string>
+    <string name="skill_shopping_list_unreachable">Je n\'arrive pas à joindre le NAS</string>
+    <string name="skill_shopping_list_bad_certificate">Le certificat du NAS ne correspond pas à l\'empreinte enregistrée</string>
+    <string name="skill_shopping_list_auth_failed">Le NAS refuse l\'utilisateur ou le mot de passe</string>
+    <string name="skill_shopping_list_list_not_found">Je ne trouve pas la liste « %1$s » sur le NAS</string>
+    <string name="skill_shopping_list_error">Erreur de la liste de courses : %1$s</string>
+    <string name="skill_shopping_list_and">" et "</string>
+    <string name="pref_shopping_list_password">Mot de passe</string>
+    <string name="pref_shopping_list_password_empty">Non renseigné</string>
+    <string name="pref_shopping_list_list_name">Nom de la liste</string>
+    <string name="pref_shopping_list_username">Utilisateur</string>
+    <string name="pref_shopping_list_url">Adresse CalDAV</string>
+    <string name="pref_shopping_list_certificate">Empreinte du certificat (SHA-256)</string>
 </resources>

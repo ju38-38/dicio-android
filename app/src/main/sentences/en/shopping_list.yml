@@ -1,0 +1,8 @@
+add:
+  - add|put .item. to|on the? shopping list
+  - we need|(we are out of) .item.
+
+read:
+  - what is on the shopping list
+  - read|show the shopping list
+  - shopping list

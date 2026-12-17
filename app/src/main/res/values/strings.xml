@@ -281,4 +281,24 @@
     <string name="about_privacy_title">Privacy policy</string>
     <string name="about_privacy_description">Dicio connects to external services only when a skill is expected to do so, or to download machine learning models during setup. All speech processing is performed locally on-device, and most skills can be used offline.</string>
     <string name="about_privacy_link" translatable="false">https://stypox.org/dicio-privacy-policy.html</string>
+    <string name="skill_name_shopping_list">Shopping list</string>
+    <string name="skill_sentence_example_shopping_list">Add milk to the shopping list</string>
+    <string name="skill_shopping_list_added">Added to the shopping list: %1$s</string>
+    <string name="skill_shopping_list_already">Already on the list: %1$s</string>
+    <string name="skill_shopping_list_content">On the shopping list: %1$s</string>
+    <string name="skill_shopping_list_empty">The shopping list is empty</string>
+    <string name="skill_shopping_list_what">What should I add to the shopping list?</string>
+    <string name="skill_shopping_list_not_configured">The shopping list is not configured: enter the password in the Dicio settings</string>
+    <string name="skill_shopping_list_unreachable">I cannot reach the NAS</string>
+    <string name="skill_shopping_list_bad_certificate">The NAS certificate does not match the saved fingerprint</string>
+    <string name="skill_shopping_list_auth_failed">The NAS refused the user name or password</string>
+    <string name="skill_shopping_list_list_not_found">I cannot find the list “%1$s” on the NAS</string>
+    <string name="skill_shopping_list_error">Shopping list error: %1$s</string>
+    <string name="skill_shopping_list_and">" and "</string>
+    <string name="pref_shopping_list_password">Password</string>
+    <string name="pref_shopping_list_password_empty">Not entered</string>
+    <string name="pref_shopping_list_list_name">List name</string>
+    <string name="pref_shopping_list_username">User name</string>
+    <string name="pref_shopping_list_url">CalDAV address</string>
+    <string name="pref_shopping_list_certificate">Certificate fingerprint (SHA-256)</string>
 </resources>
